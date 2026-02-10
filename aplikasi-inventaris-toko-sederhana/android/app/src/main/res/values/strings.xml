@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">aplikasi-inventaris-toko-sederhana</string>
+    <string name="title_activity_main">aplikasi-inventaris-toko-sederhana</string>
+    <string name="package_name">aplikasi.inventaris.toko.sederhana</string>
+    <string name="custom_url_scheme">aplikasi.inventaris.toko.sederhana</string>
+</resources>

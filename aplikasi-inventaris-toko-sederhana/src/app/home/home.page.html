@@ -1,0 +1,102 @@
+<!-- ============ HEADER APLIKASI ============ -->
+<ion-header [translucent]="true">
+  <ion-toolbar color="tertiary">
+    <ion-title>
+      📦 Inventaris Toko
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <!-- Header yang collapse saat scroll (iOS style) -->
+  <ion-header collapse="condense">
+    <ion-toolbar color="tertiary">
+      <ion-title size="large">📦 Inventaris Toko</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- ============ CARD INPUT BARANG ============ -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>➕ Tambah Barang Baru</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Input Nama Barang -->
+      <ion-item>
+        <ion-label position="stacked">Nama Barang</ion-label>
+        <ion-input
+          type="text"
+          [(ngModel)]="txtNama"
+          placeholder="Contoh: Beras Premium"
+          clearInput="true">
+        </ion-input>
+      </ion-item>
+
+      <!-- Input Harga Barang -->
+      <ion-item>
+        <ion-label position="stacked">Harga (Rp)</ion-label>
+        <ion-input
+          type="number"
+          [(ngModel)]="txtHarga"
+          placeholder="Contoh: 65000"
+          clearInput="true">
+        </ion-input>
+      </ion-item>
+
+      <!-- Tombol Simpan -->
+      <ion-button
+        expand="block"
+        color="success"
+        (click)="simpanKeServer()"
+        class="ion-margin-top">
+        💾 Simpan ke Server
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- ============ SECTION DAFTAR BARANG ============ -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>📋 Daftar Barang</ion-card-title>
+      <ion-note *ngIf="daftarBarang.length > 0">
+        Total: {{ daftarBarang.length }} item
+      </ion-note>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Loading indicator -->
+      <ion-item *ngIf="sedangMemuat">
+        <ion-label>⏳ Memuat data dari server...</ion-label>
+      </ion-item>
+
+      <!-- Pesan jika data kosong -->
+      <ion-item *ngIf="!sedangMemuat && daftarBarang.length === 0">
+        <ion-label color="medium">
+          📭 Belum ada data barang. Silakan tambah barang baru.
+        </ion-label>
+      </ion-item>
+
+      <!-- List data barang dari server -->
+      <ion-list *ngIf="!sedangMemuat && daftarBarang.length > 0">
+        <ion-item *ngFor="let item of daftarBarang; let idx = index">
+          <ion-label>
+            <h2>{{ idx + 1 }}. {{ item.nama_barang }}</h2>
+            <p>💰 Rp {{ item.harga | number:'1.0-0' }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <!-- Tombol Refresh Data -->
+      <ion-button
+        expand="block"
+        fill="outline"
+        color="tertiary"
+        (click)="muatDataBarang()"
+        class="ion-margin-top">
+        🔄 Refresh Data
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
